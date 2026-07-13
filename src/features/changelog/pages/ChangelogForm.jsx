@@ -219,7 +219,7 @@ export const ChangelogForm = () => {
                     </section>
 
                     <section>
-                        <label className='block text-sm font-medium mb-1'>Título</label>
+                        <label className='block text-sm font-medium mb-1'>Título{' '}<span className='text-red-500 font-bold'>*</span></label>
                         <input
                             type='text'
                             value={title}

@@ -36,7 +36,7 @@ export const ExtendModal = ({ client, onClose, onSuccess }) => {
                     )}
 
                     <section className='flex flex-col gap-2'>
-                        <label className='block text-sm font-medium text-on-body'>Nueva fecha de vencimiento</label>
+                        <label className='block text-sm font-medium text-on-body'>Nueva fecha de vencimiento{' '}<span className='text-red-500 font-bold'>*</span></label>
                         <input
                             type='date'
                             value={newDate}
