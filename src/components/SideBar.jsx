@@ -38,7 +38,19 @@ export const SideBar = () => {
         return () => window.removeEventListener('resize', handleResize)
     }, [isMobile, setIsMobile])
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
+        try {
+            const token = useStore.getState().token
+            if (token) {
+                const apiUrl = import.meta.env.VITE_API_URL
+                await fetch(`${apiUrl}/api/auth/logout`, {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${token}` },
+                })
+            }
+        } catch {
+            // Ignorar errores de red al cerrar sesión
+        }
         useStore.getState().setLogOut()
         setIsMobile(false)
         navigate('/login', { replace: true })
